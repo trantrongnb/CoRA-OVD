@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "model": {
+    "backbone": "swint"
+  },
+  "data": {
+    "type": "rareplanes",
+    "root": "${RAREPLANES_ROOT}",
+    "train_samples": 50,
+    "seed": 42
+  },
+  "prompt": "plane .",
+  "method": {
+    "rank_qkv": 16,
+    "rank_ff": 16,
+    "projection_dim": 128,
+    "contrastive_weight": 0.05,
+    "temperature": 0.1,
+    "warmup_fraction": 0.25,
+    "projection_weight_decay": 0.001
+  },
+  "training": {
+    "iterations": 6000,
+    "evaluation_interval": 1000,
+    "batch_size": 2,
+    "num_workers": 2,
+    "lr": 0.0001,
+    "loss_weights": {
+      "classification": 2.0,
+      "bbox": 5.0,
+      "giou": 2.0
+    }
+  },
+  "evaluation": {
+    "box_threshold": 0.05
+  },
+  "output_dir": "outputs/rareplanes_lrcpe"
+}

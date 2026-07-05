@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+.idea/
+.vscode/
+.env
+
+outputs/
+weights/
+datasets/
+data/
+*.pth
+*.pt
+*.ckpt
+
+third_party/GroundingDINO/
