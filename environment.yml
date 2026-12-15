@@ -1,4 +1,4 @@
-name: lrcpe
+name: coraovd
 channels:
   - pytorch
   - nvidia

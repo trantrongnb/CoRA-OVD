@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train LR-CPE from a JSON configuration."""
+"""Train CoRA-OVD from a JSON configuration."""
 
 import argparse
 
@@ -7,7 +7,7 @@ from lrcpe.engine import load_config, train
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train LR-CPE")
+    parser = argparse.ArgumentParser(description="Train CoRA-OVD")
     parser.add_argument("--config", required=True, help="JSON config path")
     parser.add_argument("--iterations", type=int)
     parser.add_argument("--output-dir")

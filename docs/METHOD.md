@@ -1,28 +1,29 @@
-# LOW-RANK CONTRASTIVE PROMPT ENHANCEMENT CHO OPEN-VOCABULARY OBJECT DETECTION
+# CoRA-OVD: Context-Adaptive Prompt Modulation with Auxiliary Region Alignment for Few-Shot Open-Vocabulary Object Detection
 
 ## Tên phương pháp đề xuất
 
-**Low-Rank Contrastive Prompt Enhancement (LR-CPE)**  
-**Tên tiếng Việt:** *Tăng cường Prompt Tương phản Hạng thấp*.
+**CoRA-OVD: Context-Adaptive Prompt Modulation with Auxiliary Region Alignment for Few-Shot Open-Vocabulary Object Detection**
 
-LR-CPE kết hợp hai ý tưởng:
+**Tên tiếng Việt:** *Điều biến prompt thích nghi theo ngữ cảnh với căn chỉnh vùng phụ trợ cho phát hiện đối tượng từ vựng mở ít mẫu*.
+
+CoRA-OVD kết hợp hai ý tưởng:
 
 1. **Low-Rank Prompt Enhancement:** điều chỉnh embedding của prompt theo đặc
    trưng từng ảnh bằng một Transformer decoder hạng thấp.
 2. **Region-Level Contrastive Learning:** liên kết token lớp với đặc trưng
    vùng đối tượng và tách token đó khỏi vùng nền.
 
-Tên LR-CPE được sử dụng xuyên suốt tài liệu như tên chính thức của phương pháp.
+Tên CoRA-OVD được sử dụng xuyên suốt tài liệu như tên chính thức của phương pháp.
 
 ---
 
 ## 1. Tóm tắt phương pháp
 
-LR-CPE là một phương pháp thích nghi tham số thấp cho open-vocabulary object
+CoRA-OVD là một phương pháp thích nghi tham số thấp cho open-vocabulary object
 detection. Mô hình nền là GroundingDINO với BERT làm text encoder, Swin-T làm
 image backbone và Transformer detector thực hiện hợp nhất hai modality.
 
-Toàn bộ GroundingDINO được đóng băng. LR-CPE chỉ huấn luyện:
+Toàn bộ GroundingDINO được đóng băng. CoRA-OVD chỉ huấn luyện:
 
 - một Low-Rank Prompt Enhancer có 77.712 tham số;
 - một text projection head có 32.896 tham số;
@@ -42,7 +43,7 @@ Trong giai đoạn suy luận, hai projection head bị loại bỏ; chỉ Promp
 giám sát bổ sung trong huấn luyện nhưng không tạo overhead projection tại thời
 điểm triển khai.
 
-Đối với RarePlanes, LR-CPE sử dụng prompt:
+Đối với RarePlanes, CoRA-OVD sử dụng prompt:
 
 \[
 p=\texttt{``plane .''}.
@@ -131,7 +132,7 @@ với:
 Mục tiêu là học một tập tham số nhỏ:
 
 \[
-\theta_{\mathrm{LR-CPE}}
+\theta_{\mathrm{CoRA-OVD}}
 =
 \left\{
 \theta_E,\theta_t^p,\theta_i^p
@@ -983,7 +984,7 @@ RarePlanes là single-class detection nên:
 \tag{71}
 \]
 
-Vì vậy, LR-CPE lấy negative từ background. Gọi:
+Vì vậy, CoRA-OVD lấy negative từ background. Gọi:
 
 \[
 \Omega
@@ -1262,7 +1263,7 @@ Toàn bộ GroundingDINO bị đóng băng:
 Tập tham số tối ưu:
 
 \[
-\theta^\star_{\mathrm{LR-CPE}}
+\theta^\star_{\mathrm{CoRA-OVD}}
 =
 \arg\min_{\theta_E,\theta_t^p,\theta_i^p}
 \frac{1}{N}
@@ -1306,7 +1307,7 @@ contrastive, trong khi Enhancer được tối ưu trực tiếp không dùng we
 
 ## 10. Thuật toán huấn luyện
 
-### Algorithm 1: LR-CPE Training
+### Algorithm 1: CoRA-OVD Training
 
 **Đầu vào:** frozen GroundingDINO \(\mathcal G_{\bar{\theta}}\), prompt \(p\),
 tập few-shot \(\mathcal D\), số iteration \(T\), temperature \(\tau\),
@@ -1552,7 +1553,7 @@ nhỏ, giảm nguy cơ catastrophic forgetting.
 
 ### 14.4. Hiệu quả tham số
 
-Tổng tham số huấn luyện chỉ 143.504, nhỏ hơn \(0,1\%\) mô hình nền. LR-CPE vì
+Tổng tham số huấn luyện chỉ 143.504, nhỏ hơn \(0,1\%\) mô hình nền. CoRA-OVD vì
 thế phù hợp với few-shot adaptation và hạn chế overfitting hơn so với
 fine-tune toàn bộ detector.
 
@@ -1636,9 +1637,9 @@ s^+,s^-
 
 ### 16.1. Bản tiếng Việt
 
-> Chúng tôi đề xuất Low-Rank Contrastive Prompt Enhancement (LR-CPE), một
+> Chúng tôi đề xuất CoRA-OVD: Context-Adaptive Prompt Modulation with Auxiliary Region Alignment for Few-Shot Open-Vocabulary Object Detection, một
 > phương pháp thích nghi tham số thấp cho open-vocabulary object detection.
-> LR-CPE giữ cố định toàn bộ GroundingDINO và sử dụng một Transformer decoder
+> CoRA-OVD giữ cố định toàn bộ GroundingDINO và sử dụng một Transformer decoder
 > hạng thấp để điều chỉnh embedding của prompt theo đặc trưng ảnh đa mức.
 > Enhanced prompt được tối ưu đồng thời bởi detection loss và region-level
 > contrastive loss. Cụ thể, đặc trưng của token lớp được kéo gần prototype thu
@@ -1649,16 +1650,16 @@ s^+,s^-
 
 ### 16.2. English version
 
-> We propose Low-Rank Contrastive Prompt Enhancement (LR-CPE), a
+> We propose CoRA-OVD: Context-Adaptive Prompt Modulation with Auxiliary Region Alignment for Few-Shot Open-Vocabulary Object Detection, a
 > parameter-efficient adaptation approach for open-vocabulary object
-> detection. LR-CPE freezes the entire GroundingDINO detector and introduces a
+> detection. CoRA-OVD freezes the entire GroundingDINO detector and introduces a
 > low-rank Transformer decoder that conditions textual prompt embeddings on
 > multi-scale image features. The enhanced prompts are jointly optimized using
 > the standard detection objective and a region-level contrastive objective.
 > Specifically, each class-token representation is pulled toward a positive
 > prototype obtained by RoIAlign over ground-truth regions and pushed away
 > from a background prototype. The two projection heads are used only during
-> training and are discarded at inference. Overall, LR-CPE optimizes only
+> training and are discarded at inference. Overall, CoRA-OVD optimizes only
 > 143,504 parameters while preserving the open-vocabulary knowledge of the
 > pretrained detector.
 
@@ -1693,7 +1694,7 @@ s^+,s^-
 
 ## 18. Kết luận
 
-LR-CPE kết hợp image-conditioned low-rank prompt enhancement với region-level
+CoRA-OVD kết hợp image-conditioned low-rank prompt enhancement với region-level
 contrastive learning. Low-rank self-attention và cross-attention cho phép
 prompt thích nghi theo từng ảnh; detection objective duy trì khả năng dự đoán
 box; contrastive objective tăng liên kết giữa token `plane`, plane RoI và
@@ -1709,7 +1710,7 @@ background. Trên RarePlanes, phương pháp đạt:
 \]
 
 Thiết kế chỉ tối ưu 143.504 tham số khi train và giữ lại 77.712 tham số phụ khi
-inference. Kết quả cho thấy LR-CPE là một hướng thích nghi hiệu quả cho
+inference. Kết quả cho thấy CoRA-OVD là một hướng thích nghi hiệu quả cho
 open-vocabulary detection trong điều kiện dữ liệu hạn chế, đồng thời vẫn còn
 dư địa cải thiện ở hard-negative mining, protocol cùng ngân sách, validation
 độc lập và đánh giá nhiều seed.

@@ -1,4 +1,4 @@
-"""Checkpoint-compatible LR-CPE modules."""
+"""Checkpoint-compatible CoRA-OVD modules."""
 
 import torch
 import torch.nn as nn

@@ -1,4 +1,4 @@
-"""Training and evaluation engine for Low-Rank Contrastive Prompt Enhancement."""
+"""Training and evaluation engine for CoRA-OVD."""
 
 from __future__ import annotations
 
@@ -49,14 +49,14 @@ def _device(config):
     requested = config.get("device", "cuda")
     if requested.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError(
-            "LR-CPE training requires a CUDA GPU, but CUDA is unavailable."
+            "CoRA-OVD training requires a CUDA GPU, but CUDA is unavailable."
         )
     return torch.device(requested)
 
 
 def _checkpoint_state(enhancer, projection, iteration, config):
     return {
-        "method": "LR-CPE",
+        "method": "CoRA-OVD",
         "iteration": iteration,
         "enhancer": enhancer.state_dict(),
         "text_proj": projection.text_proj.state_dict(),
@@ -171,7 +171,7 @@ def train(config, skip_evaluation=False):
         for module in (enhancer, projection)
         for parameter in module.parameters()
     )
-    print("Method                  : LR-CPE")
+    print("Method                  : CoRA-OVD")
     print(f"Training images         : {len(train_images)}")
     print(f"Evaluation images       : {len(evaluation_images)}")
     print(f"Class-token map         : {class_token_map}")
@@ -351,7 +351,7 @@ def train(config, skip_evaluation=False):
     if skip_evaluation:
         torch.save(state, output_dir / "best.pth")
     log = {
-        "method": "LR-CPE",
+        "method": "CoRA-OVD",
         "started_at": start_time,
         "finished_at": dt.datetime.now().isoformat(timespec="seconds"),
         "best_AP": None if best_ap < 0 else best_ap,

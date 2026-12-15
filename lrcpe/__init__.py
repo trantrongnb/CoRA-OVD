@@ -1,4 +1,4 @@
-"""Low-Rank Contrastive Prompt Enhancement (LR-CPE)."""
+"""CoRA-OVD: Context-Adaptive Prompt Modulation with Auxiliary Region Alignment for Few-Shot Open-Vocabulary Object Detection."""
 
 from .model import ContrastiveProjection, PromptEnhancer
 

@@ -1,9 +1,10 @@
-# LR-CPE
+# CoRA-OVD: Context-Adaptive Prompt Modulation with Auxiliary Region Alignment for Few-Shot Open-Vocabulary Object Detection
 
-Official implementation of **Low-Rank Contrastive Prompt Enhancement
-(LR-CPE)** for parameter-efficient open-vocabulary object detection.
+**CoRA-OVD** is a parameter-efficient method for few-shot open-vocabulary
+object detection, combining context-adaptive prompt modulation with
+auxiliary region alignment.
 
-LR-CPE freezes GroundingDINO and learns an image-conditioned prompt enhancer.
+CoRA-OVD freezes GroundingDINO and learns an image-conditioned prompt enhancer.
 A region-level contrastive objective aligns each class token with its
 ground-truth visual regions. Only **143,504 parameters (0.0830%)** are
 optimized with a Swin-T GroundingDINO backbone; the projection heads are
@@ -38,7 +39,7 @@ A\in\mathbb R^{d\times r},\quad
 B\in\mathbb R^{r\times d},\quad r\ll d.
 \]
 
-For class \(c\), LR-CPE contrasts the projected class-token feature
+For class \(c\), CoRA-OVD contrasts the projected class-token feature
 \(z_c^t\) with a positive RoI prototype \(z_c^+\) and a negative/background
 prototype \(z_c^-\):
 
@@ -66,7 +67,7 @@ See [docs/METHOD.md](docs/METHOD.md) for the full mathematical description.
 ## Repository layout
 
 ```text
-LR-CPE/
+CoRA-OVD/
 ├── configs/            # Reproducible dataset configurations
 ├── docs/METHOD.md      # Detailed formulation
 ├── lrcpe/
@@ -75,13 +76,19 @@ LR-CPE/
 │   ├── evaluation.py   # COCO AP evaluation
 │   ├── grounding.py    # Frozen GroundingDINO forward
 │   ├── losses.py       # Detection losses and Hungarian matching
-│   └── model.py        # LR-CPE modules and contrastive objective
+│   └── model.py        # CoRA-OVD modules and contrastive objective
 ├── train.py
 └── evaluate.py
 ```
 
-This repository contains only LR-CPE. Experimental implementations of other
+This repository contains only CoRA-OVD. Experimental implementations of other
 adaptation methods and ablation variants are intentionally excluded.
+
+The Python package `lrcpe`, config filenames ending in `_lrcpe.json`, and
+existing output paths retain their legacy identifiers for compatibility.
+The method name in documentation, command-line help, and new training
+logs/checkpoint metadata is **CoRA-OVD**. Existing LR-CPE and V4 checkpoints
+remain supported without renaming files or state-dictionary keys.
 
 ## Installation
 
@@ -90,11 +97,11 @@ build, torchvision 0.26 development build, and transformers 4.38.2. A stable
 PyTorch build compatible with the local CUDA driver can also be used.
 
 ```bash
-git clone https://github.com/trantrongnb/LR-CPE.git
-cd LR-CPE
+git clone <repository-url> CoRA-OVD
+cd CoRA-OVD
 
-conda create -n lrcpe python=3.12 -y
-conda activate lrcpe
+conda create -n coraovd python=3.12 -y
+conda activate coraovd
 
 # Install PyTorch/torchvision for your CUDA version first:
 # https://pytorch.org/get-started/locally/
@@ -120,6 +127,8 @@ export GROUNDINGDINO_ROOT="$PWD/third_party/GroundingDINO"
 If the CUDA extension cannot be imported, verify that `CUDA_HOME`, the CUDA
 toolkit and the installed PyTorch CUDA version are compatible, then reinstall
 GroundingDINO.
+
+Replace `<repository-url>` with the URL of this code repository.
 
 ## Dataset preparation
 
@@ -269,18 +278,24 @@ seeds.
 ## Checkpoints
 
 Model weights and datasets are deliberately excluded from Git history.
-Release LR-CPE checkpoints through GitHub Releases or another model registry,
+Release CoRA-OVD checkpoints through GitHub Releases or another model registry,
 then document their checksum and matching config.
 
 The loader accepts both:
 
-- the LR-CPE training checkpoint containing `enhancer`, `text_proj`, and
+- the CoRA-OVD training checkpoint containing `enhancer`, `text_proj`, and
   `image_proj`; and
 - a plain Prompt Enhancer state dictionary for evaluation.
 
+Legacy LR-CPE and PromptAdaptOVD V4 checkpoint filenames (for example,
+`gdinoswint_CatDog_1shot_unseen_enhancer_v4_best.pth`) can be passed directly
+to `--checkpoint`. Existing `weights/*_enhancer_v4/` directories do not need
+to be renamed. The loader uses the state-dictionary entries rather than
+the method label stored in checkpoint metadata.
+
 ## Acknowledgements
 
-LR-CPE builds on
+CoRA-OVD builds on
 [GroundingDINO](https://github.com/IDEA-Research/GroundingDINO) and the
 PromptAdaptOVD research codebase. Please follow the licenses and citation
 requirements of all third-party datasets, checkpoints, and dependencies.
@@ -292,9 +307,8 @@ manuscript. Replace the placeholder below once the bibliographic record is
 available:
 
 ```bibtex
-@article{tran2026lrcpe,
-  title   = {Low-Rank Contrastive Prompt Enhancement for
-             Open-Vocabulary Object Detection},
+@article{tran2026coraovd,
+  title   = {CoRA-OVD: Context-Adaptive Prompt Modulation with Auxiliary Region Alignment for Few-Shot Open-Vocabulary Object Detection},
   author  = {Tran, Trong},
   year    = {2026}
 }

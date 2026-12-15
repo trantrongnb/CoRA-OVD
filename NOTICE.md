@@ -1,6 +1,6 @@
 # Notices
 
-LR-CPE depends on the separately installed GroundingDINO project and its
+CoRA-OVD depends on the separately installed GroundingDINO project and its
 pretrained checkpoints. GroundingDINO is not vendored in this repository and
 remains subject to its own license and citation requirements.
 

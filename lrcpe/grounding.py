@@ -1,4 +1,4 @@
-"""Minimal GroundingDINO integration used by LR-CPE."""
+"""Minimal GroundingDINO integration used by CoRA-OVD."""
 
 # ruff: noqa: E402 -- imports follow the configurable sys.path setup.
 
@@ -39,7 +39,7 @@ from groundingdino.util.utils import clean_state_dict
 
 def load_groundingdino(backbone="swint", checkpoint=None, device="cuda"):
     if backbone != "swint":
-        raise ValueError("The public LR-CPE release currently supports Swin-T.")
+        raise ValueError("The public CoRA-OVD release currently supports Swin-T.")
     config_file = (
         GROUNDINGDINO_ROOT
         / "groundingdino/config/GroundingDINO_SwinT_OGC.py"

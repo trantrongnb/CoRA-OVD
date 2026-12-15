@@ -1,4 +1,4 @@
-"""Dataset loaders for LR-CPE."""
+"""Dataset loaders for CoRA-OVD."""
 
 from __future__ import annotations
 

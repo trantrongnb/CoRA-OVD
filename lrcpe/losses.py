@@ -1,4 +1,4 @@
-"""Class-agnostic detection losses used to train LR-CPE."""
+"""Class-agnostic detection losses used to train CoRA-OVD."""
 
 from __future__ import annotations
 

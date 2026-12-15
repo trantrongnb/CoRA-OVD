@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate a trained LR-CPE checkpoint."""
+"""Evaluate a trained CoRA-OVD checkpoint."""
 
 import argparse
 
@@ -7,7 +7,7 @@ from lrcpe.engine import evaluate, load_config
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluate LR-CPE")
+    parser = argparse.ArgumentParser(description="Evaluate CoRA-OVD")
     parser.add_argument("--config", required=True, help="JSON config path")
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--box-threshold", type=float)
