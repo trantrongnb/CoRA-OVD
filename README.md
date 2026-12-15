@@ -97,7 +97,7 @@ build, torchvision 0.26 development build, and transformers 4.38.2. A stable
 PyTorch build compatible with the local CUDA driver can also be used.
 
 ```bash
-git clone <repository-url> CoRA-OVD
+git clone https://github.com/trantrongnb/CoRA-OVD.git
 cd CoRA-OVD
 
 conda create -n coraovd python=3.12 -y
@@ -127,8 +127,6 @@ export GROUNDINGDINO_ROOT="$PWD/third_party/GroundingDINO"
 If the CUDA extension cannot be imported, verify that `CUDA_HOME`, the CUDA
 toolkit and the installed PyTorch CUDA version are compatible, then reinstall
 GroundingDINO.
-
-Replace `<repository-url>` with the URL of this code repository.
 
 ## Dataset preparation
 
